@@ -24,16 +24,16 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Questions Without Answers — A Private Notebook',
+    default: 'Questions Without Answers — By Bipin Kuruvilla',
     template: '%s | Questions Without Answers',
   },
   description:
-    'A private philosophical notebook exploring existence, solitude, language, time, and the beauty of unresolved inquiries.',
-  keywords: ['Philosophy', 'Notebook', 'Essays', 'Solitude', 'Existence', 'Meditation'],
-  authors: [{ name: 'Anonymous Thinker' }],
+    'A private notebook by Bipin Kuruvilla, Computer Engineering student from Mumbai, exploring questions on morality, belief, solitude, and existence.',
+  keywords: ['Philosophy', 'Notebook', 'Essays', 'Bipin Kuruvilla', 'Mumbai', 'Questions'],
+  authors: [{ name: 'Bipin Kuruvilla' }],
   openGraph: {
-    title: 'Questions Without Answers',
-    description: 'A private philosophical notebook exploring existence, solitude, and unresolved inquiries.',
+    title: 'Questions Without Answers — By Bipin Kuruvilla',
+    description: 'A private notebook exploring questions on morality, belief, solitude, and existence.',
     type: 'website',
   },
 };
@@ -46,10 +46,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${newsreader.variable} ${inter.variable} ${jetbrainsMono.variable} scroll-smooth`}
-      suppressHydrationWarning
+      className={`dark ${newsreader.variable} ${inter.variable} ${jetbrainsMono.variable} scroll-smooth`}
     >
-      <body className="font-sans min-h-screen flex flex-col bg-white dark:bg-stone-950 text-stone-900 dark:text-stone-100 antialiased selection:bg-stone-200 dark:selection:bg-stone-800">
+      <body className="font-sans min-h-screen flex flex-col bg-[#0c0d0e] text-zinc-100 antialiased selection:bg-zinc-800">
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

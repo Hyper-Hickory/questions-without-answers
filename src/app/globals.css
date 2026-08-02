@@ -2,27 +2,19 @@
 
 @layer base {
   :root {
-    --bg-main: #ffffff;
-    --fg-main: #09090b;
-    --fg-muted: #27272a;
-    --fg-subtle: #3f3f46;
-    --border-color: #d4d4d8;
-    --border-hover: #71717a;
-  }
-
-  .dark {
-    --bg-main: #0b0c0e;
-    --fg-main: #f4f4f5;
+    --bg-main: #0c0d0e;
+    --bg-paper: #121316;
+    --fg-main: #ededed;
     --fg-muted: #a1a1aa;
     --fg-subtle: #71717a;
-    --border-color: #27272a;
-    --border-hover: #52525b;
+    --border-color: #22242a;
+    --border-hover: #3f3f46;
   }
 }
 
-body {
-  background-color: var(--bg-main);
-  color: var(--fg-main);
+html, body {
+  background-color: #0c0d0e !important;
+  color: #ededed !important;
   transition: background-color 0.2s ease, color 0.2s ease;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   -webkit-font-smoothing: antialiased;
@@ -30,10 +22,7 @@ body {
 
 /* Notebook Margin Rule */
 .notebook-margin {
-  border-left: 2px solid #d4d4d8;
-}
-.dark .notebook-margin {
-  border-left: 2px solid #27272a;
+  border-left: 2px solid #22242a;
 }
 
 /* Drop caps for essay opening paragraph */
@@ -45,10 +34,7 @@ body {
   margin-top: 0.15rem;
   margin-right: 0.75rem;
   margin-bottom: -0.1rem;
-  font-weight: 600;
-  color: #000000;
-}
-.dark .prose-essay > p:first-of-type::first-letter {
+  font-weight: 500;
   color: #ffffff;
 }
 
@@ -60,19 +46,15 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.35);
+  background: rgba(255, 255, 255, 0.2);
   border-radius: 3px;
 }
-.dark ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.25);
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.35);
 }
 
 /* Selection highlight */
 ::selection {
-  background: #e4e4e7;
-  color: #000000;
-}
-.dark ::selection {
   background: #27272a;
   color: #ffffff;
 }

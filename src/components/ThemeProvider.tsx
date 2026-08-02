@@ -2,12 +2,11 @@
 
 import React, { createContext, useContext, useEffect, useState } from 'react';
 
-type Theme = 'light' | 'dark';
 type FontStyle = 'serif' | 'sans';
 type FontSize = 'sm' | 'base' | 'lg' | 'xl';
 
 interface ThemeContextType {
-  theme: Theme;
+  theme: 'dark';
   toggleTheme: () => void;
   fontStyle: FontStyle;
   setFontStyle: (font: FontStyle) => void;
@@ -18,25 +17,13 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>('light');
   const [fontStyle, setFontStyle] = useState<FontStyle>('serif');
   const [fontSize, setFontSize] = useState<FontSize>('base');
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     setMounted(true);
-    const savedTheme = localStorage.getItem('qwa-theme') as Theme | null;
-    if (savedTheme) {
-      setTheme(savedTheme);
-      if (savedTheme === 'dark') {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-      }
-    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      setTheme('dark');
-      document.documentElement.classList.add('dark');
-    }
+    document.documentElement.classList.add('dark');
 
     const savedFont = localStorage.getItem('qwa-font') as FontStyle | null;
     if (savedFont) setFontStyle(savedFont);
@@ -46,14 +33,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const toggleTheme = () => {
-    const nextTheme = theme === 'light' ? 'dark' : 'light';
-    setTheme(nextTheme);
-    localStorage.setItem('qwa-theme', nextTheme);
-    if (nextTheme === 'dark') {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
+    // Permanently dark mode
+    document.documentElement.classList.add('dark');
   };
 
   const handleSetFontStyle = (font: FontStyle) => {
@@ -69,7 +50,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   return (
     <ThemeContext.Provider
       value={{
-        theme,
+        theme: 'dark',
         toggleTheme,
         fontStyle,
         setFontStyle: handleSetFontStyle,
