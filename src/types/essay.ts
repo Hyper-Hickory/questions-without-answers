@@ -7,6 +7,10 @@ export interface EssayMeta {
   order: number;
   tags: string[];
   excerpt: string;
+  confidence?: string;
+  willFutureMeAgree?: string;
+  author?: string;
+  age?: number;
 }
 
 export interface Essay extends EssayMeta {

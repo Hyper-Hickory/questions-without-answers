@@ -37,10 +37,13 @@ export function getAllEssays(): EssayMeta[] {
         tags: data.tags || [],
         excerpt: data.excerpt || content.slice(0, 160) + '...',
         readingTime,
+        author: data.author || 'Bipin Kuruvilla',
+        age: Number(data.age) || 20,
+        confidence: data.confidence || 'Evolving (30%)',
+        willFutureMeAgree: data.willFutureMeAgree || "Probably not — and that's the point.",
       } as EssayMeta;
     });
 
-  // Sort essays by order ascending (1, 2, 3...)
   return allEssaysData.sort((a, b) => a.order - b.order);
 }
 
@@ -75,6 +78,10 @@ export function getEssayBySlug(slug: string): Essay | null {
     tags: data.tags || [],
     excerpt: data.excerpt || content.slice(0, 160) + '...',
     readingTime,
+    author: data.author || 'Bipin Kuruvilla',
+    age: Number(data.age) || 20,
+    confidence: data.confidence || 'Evolving (30%)',
+    willFutureMeAgree: data.willFutureMeAgree || "Probably not — and that's the point.",
     content,
   };
 }
