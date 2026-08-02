@@ -3,39 +3,37 @@
 @layer base {
   :root {
     --bg-main: #ffffff;
-    --bg-paper: #fcfbf9;
-    --fg-main: #111111;
-    --fg-muted: #4b5563;
-    --fg-subtle: #6b7280;
-    --border-color: #e5e7eb;
-    --border-hover: #9ca3af;
+    --fg-main: #09090b;
+    --fg-muted: #27272a;
+    --fg-subtle: #3f3f46;
+    --border-color: #d4d4d8;
+    --border-hover: #71717a;
   }
 
   .dark {
     --bg-main: #0b0c0e;
-    --bg-paper: #121316;
-    --fg-main: #f3f4f6;
-    --fg-muted: #9ca3af;
-    --fg-subtle: #6b7280;
-    --border-color: #22242a;
-    --border-hover: #4b5563;
+    --fg-main: #f4f4f5;
+    --fg-muted: #a1a1aa;
+    --fg-subtle: #71717a;
+    --border-color: #27272a;
+    --border-hover: #52525b;
   }
 }
 
 body {
   background-color: var(--bg-main);
   color: var(--fg-main);
-  transition: background-color 0.25s ease, color 0.25s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   -webkit-font-smoothing: antialiased;
 }
 
-/* Subtle Notebook Margin Rule */
+/* Notebook Margin Rule */
 .notebook-margin {
-  border-left: 2px solid rgba(229, 231, 235, 0.8);
+  border-left: 2px solid #d4d4d8;
 }
 .dark .notebook-margin {
-  border-left: 2px solid rgba(34, 36, 42, 0.8);
+  border-left: 2px solid #27272a;
 }
 
 /* Drop caps for essay opening paragraph */
@@ -47,8 +45,11 @@ body {
   margin-top: 0.15rem;
   margin-right: 0.75rem;
   margin-bottom: -0.1rem;
-  font-weight: 500;
-  color: var(--fg-main);
+  font-weight: 600;
+  color: #000000;
+}
+.dark .prose-essay > p:first-of-type::first-letter {
+  color: #ffffff;
 }
 
 /* Custom scrollbar */
@@ -59,18 +60,19 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(100, 100, 100, 0.3);
+  background: rgba(0, 0, 0, 0.35);
   border-radius: 3px;
 }
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(100, 100, 100, 0.5);
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.25);
 }
 
 /* Selection highlight */
 ::selection {
-  background: rgba(24, 24, 27, 0.12);
-  color: inherit;
+  background: #e4e4e7;
+  color: #000000;
 }
 .dark ::selection {
-  background: rgba(244, 244, 245, 0.2);
+  background: #27272a;
+  color: #ffffff;
 }

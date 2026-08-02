@@ -20,20 +20,20 @@ export default function ReadingControls() {
   const sizes: Array<'sm' | 'base' | 'lg' | 'xl'> = ['sm', 'base', 'lg', 'xl'];
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-4 py-3 px-4 my-6 bg-stone-50/80 dark:bg-stone-900/60 border border-stone-200/80 dark:border-stone-800 rounded-lg text-xs font-mono text-stone-600 dark:text-stone-400">
+    <div className="flex flex-wrap items-center justify-between gap-4 py-3 px-4 my-6 bg-zinc-100/90 dark:bg-zinc-900/60 border border-zinc-300 dark:border-zinc-800 rounded-lg text-xs font-mono text-zinc-900 dark:text-zinc-200">
       
       {/* Font Family Switcher */}
       <div className="flex items-center space-x-2">
-        <span className="text-stone-400 flex items-center gap-1">
+        <span className="text-zinc-700 dark:text-zinc-400 font-semibold flex items-center gap-1">
           <Type className="w-3.5 h-3.5" /> Font:
         </span>
-        <div className="inline-flex rounded-md p-0.5 bg-stone-200/60 dark:bg-stone-800">
+        <div className="inline-flex rounded-md p-0.5 bg-zinc-200 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700">
           <button
             onClick={() => setFontStyle('serif')}
             className={`px-2.5 py-1 rounded text-xs transition font-serif ${
               fontStyle === 'serif'
-                ? 'bg-white dark:bg-stone-700 text-stone-900 dark:text-stone-100 shadow-xs'
-                : 'text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-200'
+                ? 'bg-black text-white dark:bg-zinc-100 dark:text-black font-bold shadow-xs'
+                : 'text-zinc-800 hover:text-black dark:text-zinc-300 dark:hover:text-white font-medium'
             }`}
           >
             Serif
@@ -42,8 +42,8 @@ export default function ReadingControls() {
             onClick={() => setFontStyle('sans')}
             className={`px-2.5 py-1 rounded text-xs transition font-sans ${
               fontStyle === 'sans'
-                ? 'bg-white dark:bg-stone-700 text-stone-900 dark:text-stone-100 shadow-xs'
-                : 'text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-200'
+                ? 'bg-black text-white dark:bg-zinc-100 dark:text-black font-bold shadow-xs'
+                : 'text-zinc-800 hover:text-black dark:text-zinc-300 dark:hover:text-white font-medium'
             }`}
           >
             Sans
@@ -53,16 +53,16 @@ export default function ReadingControls() {
 
       {/* Font Size Adjuster */}
       <div className="flex items-center space-x-2">
-        <span className="text-stone-400">Size:</span>
-        <div className="inline-flex rounded-md p-0.5 bg-stone-200/60 dark:bg-stone-800">
+        <span className="text-zinc-700 dark:text-zinc-400 font-semibold">Size:</span>
+        <div className="inline-flex rounded-md p-0.5 bg-zinc-200 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700">
           {sizes.map((s) => (
             <button
               key={s}
               onClick={() => setFontSize(s)}
               className={`px-2 py-1 rounded text-xs uppercase transition ${
                 fontSize === s
-                  ? 'bg-white dark:bg-stone-700 text-stone-900 dark:text-stone-100 shadow-xs font-semibold'
-                  : 'text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-200'
+                  ? 'bg-black text-white dark:bg-zinc-100 dark:text-black font-bold shadow-xs'
+                  : 'text-zinc-800 hover:text-black dark:text-zinc-300 dark:hover:text-white font-medium'
               }`}
             >
               {s}
@@ -75,10 +75,10 @@ export default function ReadingControls() {
       <div className="flex items-center space-x-3">
         <button
           onClick={() => setBookmarked(!bookmarked)}
-          className={`flex items-center space-x-1.5 px-2.5 py-1 rounded border transition ${
+          className={`flex items-center space-x-1.5 px-2.5 py-1 rounded border font-medium transition ${
             bookmarked
-              ? 'border-stone-400 dark:border-stone-600 bg-stone-200/50 dark:bg-stone-800 text-stone-900 dark:text-stone-100'
-              : 'border-stone-200 dark:border-stone-800 hover:bg-stone-100 dark:hover:bg-stone-800'
+              ? 'border-black bg-black text-white dark:border-zinc-300 dark:bg-zinc-100 dark:text-black'
+              : 'border-zinc-300 dark:border-zinc-700 hover:bg-zinc-200 dark:hover:bg-zinc-800 text-black dark:text-white'
           }`}
           title="Bookmark this entry"
         >
@@ -88,13 +88,13 @@ export default function ReadingControls() {
 
         <button
           onClick={handleCopyLink}
-          className="flex items-center space-x-1.5 px-2.5 py-1 rounded border border-stone-200 dark:border-stone-800 hover:bg-stone-100 dark:hover:bg-stone-800 transition"
+          className="flex items-center space-x-1.5 px-2.5 py-1 rounded border border-zinc-300 dark:border-zinc-700 hover:bg-zinc-200 dark:hover:bg-zinc-800 text-black dark:text-white font-medium transition"
           title="Copy link to essay"
         >
           {copied ? (
             <>
-              <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-              <span className="text-emerald-600 dark:text-emerald-400">Copied</span>
+              <Check className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
+              <span className="text-emerald-700 dark:text-emerald-400 font-bold">Copied</span>
             </>
           ) : (
             <>

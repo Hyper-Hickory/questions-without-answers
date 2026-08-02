@@ -30,79 +30,83 @@ export default function EssayContent({ content }: EssayContentProps) {
 
   return (
     <article
-      className={`prose-essay ${fontFamilyClass} ${getFontSizeClass()} text-stone-800 dark:text-stone-200 transition-all duration-200 space-y-6 sm:space-y-8`}
+      className={`prose-essay ${fontFamilyClass} ${getFontSizeClass()} text-black dark:text-zinc-100 transition-all duration-200 space-y-6 sm:space-y-8`}
     >
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         components={{
           h1: ({ children }) => (
-            <h1 className="font-serif text-2xl sm:text-3xl font-semibold text-stone-900 dark:text-stone-100 mt-10 mb-4 tracking-tight border-b border-stone-200/60 dark:border-stone-800 pb-2">
+            <h1 className="font-serif text-2xl sm:text-3xl font-bold text-black dark:text-white mt-10 mb-4 tracking-tight border-b border-zinc-300 dark:border-zinc-800 pb-2">
               {children}
             </h1>
           ),
           h2: ({ children }) => (
-            <h2 className="font-serif text-xl sm:text-2xl font-medium text-stone-900 dark:text-stone-100 mt-8 mb-3 tracking-tight">
+            <h2 className="font-serif text-xl sm:text-2xl font-bold text-black dark:text-white mt-8 mb-3 tracking-tight">
               {children}
             </h2>
           ),
           h3: ({ children }) => (
-            <h3 className="font-serif text-lg sm:text-xl font-medium text-stone-900 dark:text-stone-100 mt-6 mb-2 tracking-tight">
+            <h3 className="font-serif text-lg sm:text-xl font-bold text-black dark:text-white mt-6 mb-2 tracking-tight">
               {children}
             </h3>
           ),
           p: ({ children }) => (
-            <p className="mb-6 leading-relaxed tracking-normal font-normal text-stone-800 dark:text-stone-200">
+            <p className="mb-6 leading-relaxed tracking-normal font-normal text-black dark:text-zinc-100">
               {children}
             </p>
           ),
           blockquote: ({ children }) => (
-            <blockquote className="my-8 pl-6 py-2 border-l-2 border-stone-400 dark:border-stone-500 font-serif italic text-stone-700 dark:text-stone-300 bg-stone-50/50 dark:bg-stone-900/30 rounded-r-lg">
+            <blockquote className="my-8 pl-6 py-3 border-l-3 border-black dark:border-zinc-400 font-serif italic text-black dark:text-zinc-100 bg-zinc-100/70 dark:bg-zinc-900/40 rounded-r-lg font-medium">
               {children}
             </blockquote>
           ),
           ul: ({ children }) => (
-            <ul className="list-disc list-outside pl-6 mb-6 space-y-2 text-stone-800 dark:text-stone-200">
+            <ul className="list-disc list-outside pl-6 mb-6 space-y-2 text-black dark:text-zinc-100">
               {children}
             </ul>
           ),
           ol: ({ children }) => (
-            <ol className="list-decimal list-outside pl-6 mb-6 space-y-2 text-stone-800 dark:text-stone-200">
+            <ol className="list-decimal list-outside pl-6 mb-6 space-y-2 text-black dark:text-zinc-100">
               {children}
             </ol>
           ),
           li: ({ children }) => (
-            <li className="pl-1">{children}</li>
+            <li className="pl-1 text-black dark:text-zinc-100">{children}</li>
           ),
           hr: () => (
-            <div className="my-12 flex items-center justify-center space-x-3 text-stone-300 dark:text-stone-700">
+            <div className="my-12 flex items-center justify-center space-x-3 text-zinc-400 dark:text-zinc-600">
               <span>&bull;</span>
               <span>&bull;</span>
               <span>&bull;</span>
             </div>
           ),
           code: ({ className, children }) => {
-            const match = /language-(\w+)/.exec(className || '');
             return (
-              <code className="bg-stone-100 dark:bg-stone-800 text-stone-900 dark:text-stone-100 px-1.5 py-0.5 rounded text-sm font-mono border border-stone-200/60 dark:border-stone-700">
+              <code className="bg-zinc-100 dark:bg-zinc-800 text-black dark:text-white px-1.5 py-0.5 rounded text-sm font-mono border border-zinc-300 dark:border-zinc-700 font-semibold">
                 {children}
               </code>
             );
           },
           pre: ({ children }) => (
-            <pre className="my-6 p-4 rounded-lg bg-stone-900 text-stone-100 font-mono text-sm overflow-x-auto border border-stone-800 shadow-sm">
+            <pre className="my-6 p-4 rounded-lg bg-zinc-950 text-white font-mono text-sm overflow-x-auto border border-zinc-800 shadow-xs">
               {children}
             </pre>
           ),
           a: ({ href, children }) => (
             <a
               href={href}
-              className="text-stone-900 dark:text-stone-100 font-medium underline underline-offset-4 decoration-stone-400 hover:decoration-stone-900 dark:decoration-stone-600 dark:hover:decoration-stone-100 transition"
+              className="text-black dark:text-white font-semibold underline underline-offset-4 decoration-zinc-900 hover:decoration-black dark:decoration-zinc-400 dark:hover:decoration-white transition"
               target={href?.startsWith('http') ? '_blank' : undefined}
               rel={href?.startsWith('http') ? 'noopener noreferrer' : undefined}
             >
               {children}
             </a>
           ),
+          strong: ({ children }) => (
+            <strong className="font-bold text-black dark:text-white">
+              {children}
+            </strong>
+          )
         }}
       >
         {content}
